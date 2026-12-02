@@ -29,6 +29,10 @@
       "destination": "/terms.html"
     },
     {
+      "source": "/liga-pravidla",
+      "destination": "/liga-pravidla.html"
+    },
+    {
       "source": "/faq",
       "destination": "/faq.html"
     },
