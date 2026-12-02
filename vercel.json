@@ -33,6 +33,26 @@
       "destination": "/liga-pravidla.html"
     },
     {
+      "source": "/en/league-rules",
+      "destination": "/en/league-rules.html"
+    },
+    {
+      "source": "/cs/pravidla-ligy",
+      "destination": "/cs/pravidla-ligy.html"
+    },
+    {
+      "source": "/pl/zasady-ligi",
+      "destination": "/pl/zasady-ligi.html"
+    },
+    {
+      "source": "/uk/pravyla-lihy",
+      "destination": "/uk/pravyla-lihy.html"
+    },
+    {
+      "source": "/de/liga-regeln",
+      "destination": "/de/liga-regeln.html"
+    },
+    {
       "source": "/faq",
       "destination": "/faq.html"
     },

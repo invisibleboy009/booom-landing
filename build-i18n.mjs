@@ -245,10 +245,13 @@ const lastmod = file => {
   try { return execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: 'utf8' }).trim() || new Date().toISOString().slice(0, 10) }
   catch { return new Date().toISOString().slice(0, 10) }
 }
+// League participation rules, one legal page per language (marketing/liga/pravidla/build.mjs --web):
+// crawlable, but kept out of the sitemap and the site-links block like /privacy and /terms.
+const LEAGUE_RULES_ROUTES = ['/liga-pravidla', '/en/league-rules', '/cs/pravidla-ligy', '/pl/zasady-ligi', '/uk/pravyla-lihy', '/de/liga-regeln']
 const rewrites = JSON.parse(read('vercel.json')).rewrites || []
 const subpages = rewrites
   .filter(r => /^\/[a-z0-9\-\/]+$/.test(r.source) && r.destination.endsWith('.html') && !/^\/(en|cs|pl|uk|de)$/.test(r.source))
-  .filter(r => !['/privacy', '/terms'].includes(r.source))   // legal pages: crawlable, not worth a slot
+  .filter(r => !['/privacy', '/terms', ...LEAGUE_RULES_ROUTES].includes(r.source))   // legal pages: crawlable, not worth a slot
   .map(r => ({ url: `${SITE}${r.source}`, file: r.destination.replace(/^\//, ''), priority: '0.7', changefreq: 'monthly' }))
 const homeLastmod = [ 'index.html', 'lang.js' ].map(lastmod).sort().pop()
 const alternates = LANGS.map(L => `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[L]}" href="${urlFor(L)}"/>`)
@@ -427,7 +430,7 @@ const SL_LANG = {
   ], 'Більше посібників і інструментів'],
 }
 const slPages = new Map()   // route -> file
-for (const r of rewrites) if (/^\/[a-z0-9\-\/]+$/.test(r.source) && r.destination.endsWith('.html') && !/^\/(en|cs|pl|uk|de|privacy|terms)$/.test(r.source)) slPages.set(r.source, r.destination.replace(/^\//, ''))
+for (const r of rewrites) if (/^\/[a-z0-9\-\/]+$/.test(r.source) && r.destination.endsWith('.html') && !/^\/(en|cs|pl|uk|de|privacy|terms)$/.test(r.source) && !LEAGUE_RULES_ROUTES.includes(r.source)) slPages.set(r.source, r.destination.replace(/^\//, ''))
 let slCount = 0
 for (const [route, file] of slPages) {
   if (!existsSync(file)) continue
